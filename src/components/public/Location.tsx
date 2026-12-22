@@ -22,17 +22,18 @@ export function Location() {
             Hours and location
           </h2>
           {!loading && (
-            <div className="mt-8 text-[18px]">
+            <div className="mt-8 grid grid-cols-1 gap-x-10 gap-y-4 text-[18px] md:grid-cols-2 lg:grid-cols-1">
               {address && (
-                <>
+                <div>
                   <p className="max-w-xs text-balance break-words">{address}</p>
                   <a href={mapsHref(address)} target="_blank" rel="noreferrer" className="link inline-flex min-h-[44px] items-center">
                     Get directions<span className="sr-only"> (opens Google Maps in a new tab)</span>
                   </a>
-                </>
+                </div>
               )}
+              <div>
               {phone && (
-                <p className="mt-4">
+                <p>
                   <a href={telHref(phone)} className="fig tnum inline-flex min-h-[44px] items-center text-[30px] hover:text-link" aria-label={`Call ${phone}`}>
                     {phone}
                   </a>
@@ -45,6 +46,7 @@ export function Location() {
                   </a>
                 </p>
               )}
+              </div>
             </div>
           )}
         </div>

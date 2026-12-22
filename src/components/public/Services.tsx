@@ -70,7 +70,7 @@ export function Services() {
       </div>
 
       {split && (
-        <div className="grid grid-cols-1 lg:grid-cols-2">
+        <div className="grid grid-cols-1 md:grid-cols-2">
           <Half title="Heating" services={heating} className="bg-primary-tint lg:pl-[max(3rem,calc((100vw-84rem)/2+3rem))] lg:pr-16" />
           <Half title="Cooling" services={cooling} className="bg-band lg:pl-16 lg:pr-[max(3rem,calc((100vw-84rem)/2+3rem))]" />
         </div>
@@ -106,7 +106,7 @@ export function Services() {
 
 function Half({ title, services, className }: { title: string; services: Service[]; className: string }) {
   return (
-    <div className={`flex flex-col px-5 py-12 sm:px-8 sm:py-14 lg:min-h-[420px] lg:py-20 ${className}`}>
+    <div className={`flex flex-col px-5 py-12 sm:px-8 sm:py-14 md:min-h-[380px] lg:min-h-[420px] lg:py-20 ${className}`}>
       <h3 className="text-[40px] sm:text-[56px] lg:text-[72px]">{title}</h3>
       <ul className="mt-auto pt-8 lg:pt-14">
         {services.map((s) => (

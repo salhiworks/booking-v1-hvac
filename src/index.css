@@ -103,7 +103,8 @@ html.dash {
     .hero { --dial: min(76vw, 640px); }
     .hero-in { @apply grid items-center gap-x-6 pb-16 pt-12; grid-template-columns: minmax(0, 1fr) calc(var(--dial) * 0.83 - 2rem); }
     .hero-title { grid-column: 1 / -1; font-size: 11vw; }
-    .hero-dial { margin-top: 2rem; }
+    .hero-dial { margin-top: -1.25rem; }
+    .hero-side { @apply self-center; }
   }
   @media (min-width: 1024px) {
     .hero { --dial: clamp(540px, min(58vw, calc(100svh - 124px)), 940px); }
