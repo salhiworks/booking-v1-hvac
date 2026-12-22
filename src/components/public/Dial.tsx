@@ -53,7 +53,7 @@ export function Dial({ className = '' }: { className?: string }) {
         <path d={path((m) => !inDay(m))} className="stroke-line" strokeWidth="3" strokeLinecap="round" />
         <path d={path((m) => inDay(m) && !ahead(m))} className="stroke-ink" strokeWidth="3.5" strokeLinecap="round" />
         <path d={path((m) => inDay(m) && ahead(m))} className="stroke-primary" strokeWidth="3.5" strokeLinecap="round" />
-        <path d={line(mark, 497, 396)} className="stroke-primary" strokeWidth="13" strokeLinecap="round" />
+        <path d={line(mark, 497, 402)} className="stroke-primary" strokeWidth="13" strokeLinecap="round" />
       </svg>
 
       {day && (
@@ -70,7 +70,7 @@ export function Dial({ className = '' }: { className?: string }) {
             {shortClock(day.close)}
           </span>
           {showNow && (
-            <span className="dial-hour is-now" style={place(day.now as number)}>
+            <span className="dial-hour is-now" style={place(day.now as number, 338)}>
               Now
             </span>
           )}

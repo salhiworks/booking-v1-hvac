@@ -98,7 +98,7 @@ html.dash {
   .hero-in { @apply relative pb-10 pt-7; }
   .hero-title { @apply text-balance tracking-[-0.035em]; font-size: clamp(42px, 13vw, 84px); line-height: 0.98; }
   .hero-lead { @apply mt-5 max-w-[34rem] text-[18px] leading-[1.5] text-ink-muted; }
-  .hero-dial { margin-top: 1.25rem; --shift: -5%; }
+  .hero-dial { position: relative; margin-top: 1.25rem; --shift: -5%; }
   @media (min-width: 768px) and (max-width: 1023.98px) {
     .hero { --dial: min(76vw, 640px); }
     .hero-in { @apply grid items-center gap-x-6 pb-16 pt-12; grid-template-columns: minmax(0, 1fr) calc(var(--dial) * 0.83 - 2rem); }
@@ -107,22 +107,23 @@ html.dash {
   }
   @media (min-width: 1024px) {
     .hero { --dial: clamp(540px, min(58vw, calc(100svh - 124px)), 940px); }
-    .hero-in { @apply flex flex-col justify-center py-0; min-height: calc(var(--dial) + 48px); }
+    .hero-in { @apply static flex flex-col justify-center py-0; min-height: calc(var(--dial) + 56px); }
+    .hero-dial { position: absolute; top: 50%; right: calc(var(--dial) * -0.17); margin-top: calc(var(--dial) * -0.5); --shift: -3%; }
     .hero-title { font-size: clamp(60px, min(6.5vw, 13.5svh), 112px); max-width: 7.2em; }
     .hero-side { max-width: min(27rem, 36vw); }
     .hero-lead { @apply mt-7 text-[19px]; }
   }
 
   /* The dial itself. Everything inside is sized from its own width (cqw), so it scales as one piece. */
-  .dial { position: relative; width: var(--dial); height: var(--dial); container-type: inline-size; flex: none; }
+  .dial { width: var(--dial); height: var(--dial); container-type: inline-size; flex: none; }
   .dial-hour { @apply absolute font-display leading-none text-ink-muted; transform: translate(-50%, -50%); font-size: max(13px, 2.3cqw); font-variant-numeric: tabular-nums; }
   .dial-hour.is-end { @apply whitespace-nowrap font-medium text-ink; font-size: max(15px, 2.9cqw); }
   .dial-hour.is-now { @apply font-medium text-link; font-size: max(15px, 2.9cqw); }
   .dial-center { @apply absolute inset-0 flex flex-col items-center justify-center text-center; transform: translateX(var(--shift, 0)); }
   .dial-lead { @apply block leading-none text-ink; font-size: max(17px, 3.4cqw); }
-  .dial-figure { @apply relative block font-display font-light text-ink; font-size: 37cqw; line-height: 0.86; letter-spacing: -0.04em; margin-top: 2.6cqw; }
+  .dial-figure { @apply relative block font-display font-extralight text-ink; font-size: 37cqw; line-height: 0.86; letter-spacing: -0.04em; margin-top: 2.6cqw; }
   .dial-figure.is-long { font-size: 21cqw; margin-block: 5cqw 2.6cqw; }
-  .dial-period { @apply absolute font-normal leading-none; left: 100%; top: 0.6em; margin-left: 0.35em; font-size: max(16px, 4.4cqw); letter-spacing: 0; }
+  .dial-period { @apply absolute font-light leading-none; left: 100%; top: 0.6em; margin-left: 0.35em; font-size: max(16px, 4.4cqw); letter-spacing: 0; }
   .dial-foot { @apply leading-snug text-ink-muted; margin-top: 2.6cqw; font-size: max(15px, 2.5cqw); max-width: 46cqw; }
 
   /* The steps hang on a straight scale: the same ticks as the dial, one long ember tick for each step. */

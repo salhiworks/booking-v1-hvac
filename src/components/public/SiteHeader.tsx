@@ -32,7 +32,7 @@ export function SiteHeader() {
         {/* The full business name, never cut off: it wraps to a second line on the narrowest phones. */}
         <a href="#top" className="flex min-h-[44px] min-w-0 items-center gap-2.5">
           <BrandMark className="h-9 w-9 shrink-0 lg:h-10 lg:w-10" />
-          <span className="break-words font-display text-[19px] font-medium leading-[1.15] tracking-[-0.01em] text-ink lg:text-[21px]">
+          <span className="text-balance break-words font-display text-[19px] font-medium leading-[1.15] tracking-[-0.01em] text-ink lg:text-[21px]">
             {name || (setup === 'loading' ? '' : SITE.fallbackName)}
           </span>
         </a>
