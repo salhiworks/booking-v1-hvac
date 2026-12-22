@@ -137,7 +137,7 @@ function Facts({ service, large = false, column = false }: { service: Service; l
         <span className={`fig ${size}`}>{service.duration_minutes}</span> <span className="text-[16px] text-ink-muted">min</span>
       </span>
       <span className="sr-only">, </span>
-      <span className={`whitespace-nowrap ${amount ? `fig ${size}` : 'text-[18px] text-ink'}`}>{fee}</span>
+      <span className={`whitespace-nowrap ${amount ? `fig ${size}` : 'fig text-[22px] sm:text-[24px]'}`}>{fee}</span>
     </p>
   )
 }

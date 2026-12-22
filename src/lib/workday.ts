@@ -14,8 +14,8 @@ export interface Workday {
   close: number
   /** Minutes past midnight on the business’s clock, only while the office is open. */
   now: number | null
-  /** The day the hours belong to: "Today", "Tomorrow" or the weekday. */
-  day: string
+  /** True when the hours are today’s. */
+  today: boolean
 }
 
 /** Read from the weekly hours and the blocked dates, on the business’s clock. Null when no open day is found. */
@@ -31,11 +31,11 @@ export function workday(hours: BusinessHours[], blocked: BlockedDate[], timeZone
     const close = toMinutes(h.end_time)
     if (i === 0) {
       if (now >= close) continue
-      if (now >= open) return { lead: 'Open until', figure: close, open, close, now, day: 'Today' }
-      return { lead: 'Opens today at', figure: open, open, close, now: null, day: 'Today' }
+      if (now >= open) return { lead: 'Open until', figure: close, open, close, now, today: true }
+      return { lead: 'Opens today at', figure: open, open, close, now: null, today: true }
     }
     const name = i < 7 ? WEEKDAYS[d.getDay()] : new Intl.DateTimeFormat(SITE.locale, { weekday: 'short', month: 'short', day: 'numeric' }).format(d)
-    return { lead: `Opens ${i === 1 ? 'tomorrow' : name} at`, figure: open, open, close, now: null, day: i === 1 ? 'Tomorrow' : name }
+    return { lead: `Opens ${i === 1 ? 'tomorrow' : name} at`, figure: open, open, close, now: null, today: false }
   }
   return null
 }

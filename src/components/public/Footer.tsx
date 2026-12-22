@@ -14,12 +14,12 @@ export function Footer() {
       <div className="wrap pb-6 pt-16 lg:pt-24">
         <div className="flex items-center gap-4 sm:gap-6">
           <BrandMark className="h-12 w-12 shrink-0 sm:h-16 sm:w-16 lg:h-20 lg:w-20" />
-          <p className="min-w-0 break-words font-display text-[30px] leading-[1.05] tracking-[-0.02em] sm:text-[48px] lg:text-[64px]">{name || SITE.fallbackName}</p>
+          <p className="min-w-0 text-balance break-words font-display text-[30px] leading-[1.05] tracking-[-0.02em] sm:text-[48px] lg:text-[64px]">{name || SITE.fallbackName}</p>
         </div>
-        <div className="mt-10 grid grid-cols-1 gap-x-16 gap-y-8 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="mt-10 grid grid-cols-1 gap-x-16 gap-y-4 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-5">
             {address && (
-              <a href={mapsHref(address)} target="_blank" rel="noreferrer" className={`${link} max-w-xs break-words`}>
+              <a href={mapsHref(address)} target="_blank" rel="noreferrer" className={`${link} max-w-xs text-balance break-words`}>
                 {address}
                 <span className="sr-only"> (opens Google Maps in a new tab)</span>
               </a>

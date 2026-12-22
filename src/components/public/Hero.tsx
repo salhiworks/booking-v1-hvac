@@ -12,7 +12,7 @@ export function Hero() {
       <div className="wrap hero-in">
         <h1 id="hero-title" className="hero-title">
           <span className="block">Heat or air not working?</span>
-          <span className="block">Book a visit.</span>
+          <span className="block">Pick a time.</span>
         </h1>
         <div className="hero-side">
           <p className="hero-lead">

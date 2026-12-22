@@ -82,13 +82,13 @@ export function Dial({ className = '' }: { className?: string }) {
           <>
             <p>
               <span className="dial-lead">{day.lead} </span>
-              <span className={`dial-figure tnum ${big.figure.length > 2 ? 'is-long' : ''}`}>
+              <span className="dial-figure tnum" data-length={big.figure.length}>
                 {big.figure}
                 {big.period && <span className="dial-period"> {big.period}</span>}
               </span>
             </p>
             <p className="dial-foot tnum">
-              {day.day} <span className="whitespace-nowrap">{fullClock(day.open)} – {fullClock(day.close)}</span>
+              {day.today ? 'Today' : 'Open'} <span className="whitespace-nowrap">{fullClock(day.open)} – {fullClock(day.close)}</span>
             </p>
           </>
         ) : setup === 'loading' ? null : (

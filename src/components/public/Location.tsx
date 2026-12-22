@@ -16,17 +16,6 @@ export function Location() {
 
   return (
     <section id="location" aria-labelledby="location-title" className="scroll-mt-20 bg-paper">
-      <img
-        src={images.room.src}
-        srcSet={images.room.srcSet}
-        sizes="100vw"
-        alt={images.room.alt}
-        width={1920}
-        height={820}
-        loading="lazy"
-        decoding="async"
-        className="h-[280px] w-full object-cover object-[42%_50%] sm:h-[420px] lg:h-[min(40vw,680px)]"
-      />
       <div className="wrap grid grid-cols-1 gap-x-16 gap-y-12 py-16 sm:py-20 lg:grid-cols-12 lg:py-28">
         <div className="lg:col-span-5">
           <h2 id="location-title" className="h-section">
@@ -36,7 +25,7 @@ export function Location() {
             <div className="mt-8 text-[18px]">
               {address && (
                 <>
-                  <p className="max-w-xs break-words">{address}</p>
+                  <p className="max-w-xs text-balance break-words">{address}</p>
                   <a href={mapsHref(address)} target="_blank" rel="noreferrer" className="link inline-flex min-h-[44px] items-center">
                     Get directions<span className="sr-only"> (opens Google Maps in a new tab)</span>
                   </a>
@@ -74,9 +63,7 @@ export function Location() {
               {days.map((d) => (
                 <li
                   key={d.dow}
-                  className={`grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-2.5 border-t py-4 sm:grid-cols-[9.5rem_minmax(0,1fr)_11.5rem] ${
-                    d.isToday ? 'border-primary' : 'border-line'
-                  }`}
+                  className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-2.5 border-t border-line py-4 sm:grid-cols-[9.5rem_minmax(0,1fr)_11.5rem]"
                 >
                   <p className={`text-[19px] ${d.isToday ? 'font-semibold' : ''}`}>
                     {d.name}
@@ -122,6 +109,17 @@ export function Location() {
           )}
         </div>
       </div>
+      <img
+        src={images.room.src}
+        srcSet={images.room.srcSet}
+        sizes="100vw"
+        alt={images.room.alt}
+        width={1920}
+        height={820}
+        loading="lazy"
+        decoding="async"
+        className="h-[280px] w-full object-cover object-[42%_50%] sm:h-[420px] lg:h-[min(40vw,680px)]"
+      />
     </section>
   )
 }
@@ -142,7 +140,7 @@ function DayScale({ lo, hi, from, to, today }: { lo: number; hi: number; from: n
       preserveAspectRatio="none"
       aria-hidden="true"
       focusable="false"
-      className="order-last col-span-2 h-5 w-full sm:order-none sm:col-span-1"
+      className="order-last col-span-2 h-3.5 w-full sm:h-5 sm:order-none sm:col-span-1"
       fill="none"
     >
       <path d={d((m) => !inside(m))} className="stroke-control/60" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
