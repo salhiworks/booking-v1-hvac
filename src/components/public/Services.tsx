@@ -19,7 +19,7 @@ export function Services() {
   const heating = services.filter((s) => systemSide(s) === 'heating')
   const cooling = services.filter((s) => systemSide(s) === 'cooling')
   const split = heating.length > 0 && cooling.length > 0
-  const lead = services.length > 1 && systemSide(services[0]) === 'either' ? services[0] : null
+  const lead = services.length === 1 || (services[0] && systemSide(services[0]) === 'either') ? services[0] : null
   const rest = services.filter((s) => s !== lead && !(split && systemSide(s) !== 'either'))
 
   return (
@@ -55,14 +55,16 @@ export function Services() {
         ) : (
           lead && (
             <div className="lg:col-span-7">
-              <p className="text-[18px] text-ink-muted">Not sure what is wrong? Start here.</p>
-              <h3 className="mt-2 break-words text-[34px] sm:text-[44px]">
+              {services.length > 1 && /diagnos|troubleshoot/i.test(lead.name) && (
+                <p className="mb-2 text-[18px] text-ink-muted">Not sure what is wrong? Start here.</p>
+              )}
+              <h3 className="break-words text-[34px] sm:text-[44px]">
                 <ServiceName name={lead.name} />
               </h3>
               {lead.description && <p className="mt-3 max-w-xl text-[18px] text-ink-muted">{lead.description}</p>}
               <div className="mt-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-5 sm:mt-8">
                 <Facts service={lead} large />
-                <BookButton service={lead} className="btn-primary h-[56px] px-10 text-[17px]" />
+                <BookButton service={lead} className="btn-primary ml-auto h-[56px] px-10 text-[17px]" />
               </div>
             </div>
           )
@@ -106,9 +108,9 @@ export function Services() {
 
 function Half({ title, services, className }: { title: string; services: Service[]; className: string }) {
   return (
-    <div className={`flex flex-col px-5 py-12 sm:px-8 sm:py-14 md:min-h-[380px] lg:min-h-[420px] lg:py-20 ${className}`}>
+    <div className={`flex flex-col px-5 py-12 sm:px-8 sm:py-14 lg:py-20 ${className}`}>
       <h3 className="text-[40px] sm:text-[56px] lg:text-[72px]">{title}</h3>
-      <ul className="mt-auto pt-8 lg:pt-14">
+      <ul className="pt-8 lg:pt-14">
         {services.map((s) => (
           <li key={s.id} className="border-t border-ink/20 py-6 first:border-0 first:pt-0 last:pb-0">
             <h4 className="break-words text-[24px] sm:text-[28px]">
@@ -142,7 +144,7 @@ function Facts({ service, large = false, column = false }: { service: Service; l
   )
 }
 
-function BookButton({ service, className = 'btn-outline' }: { service: Service; className?: string }) {
+function BookButton({ service, className = 'btn-outline ml-auto' }: { service: Service; className?: string }) {
   const { requestBooking } = useBookingIntent()
   return (
     <button type="button" onClick={() => requestBooking({ serviceId: service.id })} className={className} aria-label={`Book ${service.name}`}>

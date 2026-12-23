@@ -18,6 +18,9 @@ const line = (minutes: number, from: number, to: number) => {
   return `M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}`
 }
 
+/** Evening hours can run past the edge of the screen. Their labels are left out there: the center says the same in words. */
+const onScreen = (minutes: number) => at(minutes, 356)[0] <= 690
+
 const STEP = 7.5
 const TICKS = Array.from({ length: 1440 / STEP }, (_, i) => i * STEP)
 const OUT = 470
@@ -34,12 +37,12 @@ export function Dial({ className = '' }: { className?: string }) {
   const hours: number[] = []
   if (day) {
     for (let m = Math.ceil(day.open / 60) * 60; m <= day.close; m += 60) {
-      if (m - day.open < 60 || day.close - m < 60) continue
+      if (!onScreen(m) || m - day.open < 60 || day.close - m < 60) continue
       if (day.now !== null && Math.abs(m - day.now) < 45) continue
       hours.push(m)
     }
   }
-  const showNow = day !== null && day.now !== null && day.now - day.open >= 45 && day.close - day.now >= 45
+  const showNow = day !== null && day.now !== null && onScreen(day.now) && day.now - day.open >= 45 && day.close - day.now >= 45
   const place = (m: number, r = 356) => {
     const [x, y] = at(m, r)
     return { left: `${f(x / 10)}%`, top: `${f(y / 10)}%` }
@@ -63,12 +66,11 @@ export function Dial({ className = '' }: { className?: string }) {
               {clockParts(m).figure}
             </span>
           ))}
-          <span className="dial-hour is-end" style={place(day.open)}>
-            {shortClock(day.open)}
-          </span>
-          <span className="dial-hour is-end" style={place(day.close)}>
-            {shortClock(day.close)}
-          </span>
+          {[day.open, day.close].filter(onScreen).map((m) => (
+            <span key={m} className="dial-hour is-end" style={place(m)}>
+              {shortClock(m)}
+            </span>
+          ))}
           {showNow && (
             <span className="dial-hour is-now" style={place(day.now as number, 338)}>
               Now
