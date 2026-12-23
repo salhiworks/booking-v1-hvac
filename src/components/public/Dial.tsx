@@ -30,7 +30,6 @@ export function Dial({ className = '' }: { className?: string }) {
   const day = useWorkday()
   const inDay = (m: number) => day !== null && m >= day.open && m <= day.close
   const ahead = (m: number) => day !== null && day.now !== null && m > day.now
-  const mark = day ? day.now ?? day.open : 900
   const path = (keep: (m: number) => boolean) => TICKS.filter(keep).map((m) => line(m, OUT, inDay(m) ? (m % 60 === 0 ? 408 : 428) : 446)).join('')
 
   // Hour numbers inside the rim, left out where they would touch the opening, closing or "Now" labels.
@@ -56,7 +55,7 @@ export function Dial({ className = '' }: { className?: string }) {
         <path d={path((m) => !inDay(m))} className="stroke-line" strokeWidth="3" strokeLinecap="round" />
         <path d={path((m) => inDay(m) && !ahead(m))} className="stroke-ink" strokeWidth="3.5" strokeLinecap="round" />
         <path d={path((m) => inDay(m) && ahead(m))} className="stroke-primary" strokeWidth="3.5" strokeLinecap="round" />
-        <path d={line(mark, 497, 402)} className="stroke-primary" strokeWidth="13" strokeLinecap="round" />
+        {day && <path d={line(day.now ?? day.open, 497, 402)} className="stroke-primary" strokeWidth="13" strokeLinecap="round" />}
       </svg>
 
       {day && (
