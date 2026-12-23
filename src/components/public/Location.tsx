@@ -32,20 +32,20 @@ export function Location() {
                 </div>
               )}
               <div>
-              {phone && (
-                <p>
-                  <a href={telHref(phone)} className="fig tnum inline-flex min-h-[44px] items-center text-[30px] hover:text-link" aria-label={`Call ${phone}`}>
-                    {phone}
-                  </a>
-                </p>
-              )}
-              {email && (
-                <p>
-                  <a href={`mailto:${email}`} className="inline-flex min-h-[44px] items-center break-all underline decoration-line decoration-2 underline-offset-4 hover:decoration-primary">
-                    {email}
-                  </a>
-                </p>
-              )}
+                {phone && (
+                  <p>
+                    <a href={telHref(phone)} className="fig tnum inline-flex min-h-[44px] items-center text-[30px] hover:text-link" aria-label={`Call ${phone}`}>
+                      {phone}
+                    </a>
+                  </p>
+                )}
+                {email && (
+                  <p>
+                    <a href={`mailto:${email}`} className="inline-flex min-h-[44px] items-center break-all underline decoration-line decoration-2 underline-offset-4 hover:decoration-primary">
+                      {email}
+                    </a>
+                  </p>
+                )}
               </div>
             </div>
           )}

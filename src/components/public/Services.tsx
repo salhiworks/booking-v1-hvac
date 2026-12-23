@@ -117,7 +117,7 @@ function Half({ title, services, className }: { title: string; services: Service
               <ServiceName name={s.name} />
             </h4>
             {s.description && <p className="mt-1.5 max-w-md text-ink-muted">{s.description}</p>}
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-4">
               <Facts service={s} />
               <BookButton service={s} />
             </div>

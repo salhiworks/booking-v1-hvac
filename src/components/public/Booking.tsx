@@ -269,304 +269,304 @@ export function Booking() {
           </div>
         ) : (
           <div ref={cardRef} className="mt-8 scroll-mt-[76px] lg:mt-12 lg:scroll-mt-[92px]">
-          <GasSafety />
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-            <div className="bk-card lg:col-span-8">
-              {step !== 'done' && (
-                <ol className="bk-steps" aria-label="Booking steps">
-                  {STEPS.map(({ n, label }) => {
-                    const current = step === n
-                    const complete = typeof step === 'number' && n < step
-                    const inner = (
-                      <>
-                        <span
-                          className={`bk-step-no tnum ${complete ? 'is-done' : ''}`}
-                          aria-hidden="true"
+            <GasSafety />
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+              <div className="bk-card lg:col-span-8">
+                {step !== 'done' && (
+                  <ol className="bk-steps" aria-label="Booking steps">
+                    {STEPS.map(({ n, label }) => {
+                      const current = step === n
+                      const complete = typeof step === 'number' && n < step
+                      const inner = (
+                        <>
+                          <span
+                            className={`bk-step-no tnum ${complete ? 'is-done' : ''}`}
+                            aria-hidden="true"
+                          >
+                            {complete ? <Check size={14} strokeWidth={3} /> : n}
+                          </span>
+                          <span className={`text-[14px] ${current ? 'font-semibold text-ink' : 'text-ink-muted'}`}>
+                            {label}
+                            {current && <span className="sr-only"> (current step)</span>}
+                            {complete && <span className="sr-only"> (done, go back to change)</span>}
+                          </span>
+                        </>
+                      )
+                      return (
+                        <li
+                          key={n}
+                          aria-current={current ? 'step' : undefined}
+                          className={`bk-step ${current ? 'is-current' : ''}`}
                         >
-                          {complete ? <Check size={14} strokeWidth={3} /> : n}
-                        </span>
-                        <span className={`text-[14px] ${current ? 'font-semibold text-ink' : 'text-ink-muted'}`}>
-                          {label}
-                          {current && <span className="sr-only"> (current step)</span>}
-                          {complete && <span className="sr-only"> (done, go back to change)</span>}
-                        </span>
-                      </>
-                    )
-                    return (
-                      <li
-                        key={n}
-                        aria-current={current ? 'step' : undefined}
-                        className={`bk-step ${current ? 'is-current' : ''}`}
-                      >
-                        {complete ? (
-                          <button
-                            type="button"
-                            onClick={() => go(n)}
-                            className="bk-step-in w-full text-left"
-                          >
-                            {inner}
-                          </button>
-                        ) : (
-                          <div className="bk-step-in">{inner}</div>
-                        )}
-                      </li>
-                    )
-                  })}
-                </ol>
-              )}
-
-              {notice && step !== 'done' && (
-                <div role="alert" className="mb-6 flex gap-3 rounded-[18px] border border-danger/30 bg-danger-soft px-4 py-3 text-[15px] text-danger">
-                  <AlertCircle size={19} aria-hidden="true" className="mt-0.5 shrink-0" />
-                  <p className="font-semibold">{notice}</p>
-                </div>
-              )}
-
-              <div key={String(step)} className="animate-fade">
-                {step === 1 && (
-                  <fieldset>
-                    <legend className="contents">
-                      <h3 ref={headingRef} tabIndex={-1} className="bk-step-title outline-none">
-                        Which visit would you like?
-                      </h3>
-                    </legend>
-                    <div className="bk-choices">
-                      {services.map((s) => {
-                        const on = s.id === serviceId
-                        const p = formatFee(s.price)
-                        return (
-                          <button
-                            key={s.id}
-                            type="button"
-                            aria-pressed={on}
-                            onClick={() => chooseService(s.id)}
-                            className={`bk-choice ${on ? 'is-selected' : ''}`}
-                          >
-                            {/* A single choice, so a radio-style mark: a ring, filled with a dot when chosen. */}
-                            <span aria-hidden="true" className={`bk-radio ${on ? 'is-on' : ''}`} />
-                            <span className="min-w-0 break-words text-[18px] leading-snug text-ink sm:text-[19px]">
-                              <ServiceName name={s.name} />
-                            </span>
-                            <span className="bk-choice-facts tnum">
-                              <span className="whitespace-nowrap">{s.duration_minutes} min</span>
-                              {p ? <span className="whitespace-nowrap">{p}</span> : null}
-                            </span>
-                          </button>
-                        )
-                      })}
-                    </div>
-                  </fieldset>
+                          {complete ? (
+                            <button
+                              type="button"
+                              onClick={() => go(n)}
+                              className="bk-step-in w-full text-left"
+                            >
+                              {inner}
+                            </button>
+                          ) : (
+                            <div className="bk-step-in">{inner}</div>
+                          )}
+                        </li>
+                      )
+                    })}
+                  </ol>
                 )}
 
-                {step === 2 && service && (
-                  <div>
-                    <h3 ref={headingRef} tabIndex={-1} className="bk-step-title outline-none">
-                      Choose a date and time
-                    </h3>
-                    <p className="mt-1 text-[14px] sm:text-[15px] text-ink-muted">
-                      <ServiceName name={service.name} /> · <span className="tnum whitespace-nowrap">{service.duration_minutes}&nbsp;min</span>. Times are the business’s local
-                      time.
-                    </p>
-                    <div className="mt-5 sm:mt-6">
-                      {busy.status === 'error' ? (
-                        <div role="alert" className="rounded-[18px] border border-danger/30 bg-danger-soft p-4 text-danger">
-                          <p className="font-semibold">We couldn’t load the available times. Please try again.</p>
-                          <button type="button" onClick={reloadBusy} className="btn-secondary mt-3">
-                            <RotateCw size={16} aria-hidden="true" /> Try again
-                          </button>
-                        </div>
-                      ) : busy.status !== 'ready' ? (
-                        <div aria-busy="true">
-                          <span className="sr-only" role="status">
-                            Loading available times…
-                          </span>
-                          <div className="flex gap-2 overflow-hidden">
-                            {Array.from({ length: 7 }, (_, i) => (
-                              <div key={i} className="skeleton h-[84px] w-[66px] shrink-0 rounded-[24px]" />
-                            ))}
-                          </div>
-                          <div className="mt-6 grid grid-cols-3 gap-2 sm:grid-cols-4">
-                            {Array.from({ length: 8 }, (_, i) => (
-                              <div key={i} className="skeleton h-12 rounded-full" />
-                            ))}
-                          </div>
-                        </div>
-                      ) : days.every((d) => d.free === 0) ? (
-                        <div className="rounded-[18px] bg-band p-5">
-                          <p className="font-semibold">There are no free times for this visit in the next few weeks.</p>
-                          <p className="mt-1 text-ink-muted">Please choose another visit, or call and we’ll help.</p>
-                        </div>
-                      ) : (
-                        <>
-                          <DayStrip days={days} selected={day} onSelect={(k) => { setDay(k); setStartMin(null) }} />
-                          <TimeGrid slots={slots} selected={startMin} onSelect={setStartMin} dayLabel={day ? formatDateKey(day) : ''} />
-                        </>
-                      )}
-                    </div>
-                    <div className="mt-8 flex flex-col-reverse gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-                      <button type="button" onClick={() => go(1)} className="btn-quiet self-start">
-                        <ArrowLeft size={17} aria-hidden="true" /> Change visit
-                      </button>
-                      <button type="button" disabled={!slot} onClick={() => { setNotice(null); go(3) }} className="btn-primary h-[52px] px-8">
-                        {slot ? `Continue with ${slot.label}` : 'Choose a time to continue'}
-                      </button>
-                    </div>
+                {notice && step !== 'done' && (
+                  <div role="alert" className="mb-6 flex gap-3 rounded-[18px] border border-danger/30 bg-danger-soft px-4 py-3 text-[15px] text-danger">
+                    <AlertCircle size={19} aria-hidden="true" className="mt-0.5 shrink-0" />
+                    <p className="font-semibold">{notice}</p>
                   </div>
                 )}
 
-                {step === 3 && service && (
-                  <form onSubmit={submit} noValidate>
-                    <h3 ref={headingRef} tabIndex={-1} className="bk-step-title outline-none">
-                      Your details
-                    </h3>
-                    <p className="mt-1 text-[15px] text-ink-muted">We only use these to confirm your visit.</p>
-                    {!slot && busy.status === 'ready' && (
-                      <div role="alert" className="mt-5 rounded-[18px] border border-warn/30 bg-warn-soft p-4 text-warn">
-                        <p className="font-semibold">That time is no longer free. Please choose another time.</p>
-                        <button type="button" className="btn-secondary mt-3" onClick={() => go(2)}>
-                          Choose another time
+                <div key={String(step)} className="animate-fade">
+                  {step === 1 && (
+                    <fieldset>
+                      <legend className="contents">
+                        <h3 ref={headingRef} tabIndex={-1} className="bk-step-title outline-none">
+                          Which visit would you like?
+                        </h3>
+                      </legend>
+                      <div className="bk-choices">
+                        {services.map((s) => {
+                          const on = s.id === serviceId
+                          const p = formatFee(s.price)
+                          return (
+                            <button
+                              key={s.id}
+                              type="button"
+                              aria-pressed={on}
+                              onClick={() => chooseService(s.id)}
+                              className={`bk-choice ${on ? 'is-selected' : ''}`}
+                            >
+                              {/* A single choice, so a radio-style mark: a ring, filled with a dot when chosen. */}
+                              <span aria-hidden="true" className={`bk-radio ${on ? 'is-on' : ''}`} />
+                              <span className="min-w-0 break-words text-[18px] leading-snug text-ink sm:text-[19px]">
+                                <ServiceName name={s.name} />
+                              </span>
+                              <span className="bk-choice-facts tnum">
+                                <span className="whitespace-nowrap">{s.duration_minutes} min</span>
+                                {p ? <span className="whitespace-nowrap">{p}</span> : null}
+                              </span>
+                            </button>
+                          )
+                        })}
+                      </div>
+                    </fieldset>
+                  )}
+
+                  {step === 2 && service && (
+                    <div>
+                      <h3 ref={headingRef} tabIndex={-1} className="bk-step-title outline-none">
+                        Choose a date and time
+                      </h3>
+                      <p className="mt-1 text-[14px] sm:text-[15px] text-ink-muted">
+                        <ServiceName name={service.name} /> · <span className="tnum whitespace-nowrap">{service.duration_minutes}&nbsp;min</span>. Times are the business’s local
+                        time.
+                      </p>
+                      <div className="mt-5 sm:mt-6">
+                        {busy.status === 'error' ? (
+                          <div role="alert" className="rounded-[18px] border border-danger/30 bg-danger-soft p-4 text-danger">
+                            <p className="font-semibold">We couldn’t load the available times. Please try again.</p>
+                            <button type="button" onClick={reloadBusy} className="btn-secondary mt-3">
+                              <RotateCw size={16} aria-hidden="true" /> Try again
+                            </button>
+                          </div>
+                        ) : busy.status !== 'ready' ? (
+                          <div aria-busy="true">
+                            <span className="sr-only" role="status">
+                              Loading available times…
+                            </span>
+                            <div className="flex gap-2 overflow-hidden">
+                              {Array.from({ length: 7 }, (_, i) => (
+                                <div key={i} className="skeleton h-[84px] w-[66px] shrink-0 rounded-[24px]" />
+                              ))}
+                            </div>
+                            <div className="mt-6 grid grid-cols-3 gap-2 sm:grid-cols-4">
+                              {Array.from({ length: 8 }, (_, i) => (
+                                <div key={i} className="skeleton h-12 rounded-full" />
+                              ))}
+                            </div>
+                          </div>
+                        ) : days.every((d) => d.free === 0) ? (
+                          <div className="rounded-[18px] bg-band p-5">
+                            <p className="font-semibold">There are no free times for this visit in the next few weeks.</p>
+                            <p className="mt-1 text-ink-muted">Please choose another visit, or call and we’ll help.</p>
+                          </div>
+                        ) : (
+                          <>
+                            <DayStrip days={days} selected={day} onSelect={(k) => { setDay(k); setStartMin(null) }} />
+                            <TimeGrid slots={slots} selected={startMin} onSelect={setStartMin} dayLabel={day ? formatDateKey(day) : ''} />
+                          </>
+                        )}
+                      </div>
+                      <div className="mt-8 flex flex-col-reverse gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+                        <button type="button" onClick={() => go(1)} className="btn-quiet self-start">
+                          <ArrowLeft size={17} aria-hidden="true" /> Change visit
+                        </button>
+                        <button type="button" disabled={!slot} onClick={() => { setNotice(null); go(3) }} className="btn-primary h-[52px] px-8">
+                          {slot ? `Continue with ${slot.label}` : 'Choose a time to continue'}
                         </button>
                       </div>
-                    )}
-                    <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
-                      <Field id="bk-full_name" label="Full name" error={errors.full_name} className="sm:col-span-2">
-                        <input
-                          id="bk-full_name"
-                          className="input"
-                          value={details.full_name}
-                          onChange={update('full_name')}
-                          autoComplete="name"
-                          maxLength={100}
-                          aria-invalid={Boolean(errors.full_name)}
-                          aria-describedby={errors.full_name ? 'bk-full_name-error' : undefined}
-                        />
-                      </Field>
-                      <Field id="bk-email" label="Email" error={errors.email}>
-                        <input
-                          id="bk-email"
-                          type="email"
-                          inputMode="email"
-                          className="input"
-                          value={details.email}
-                          onChange={update('email')}
-                          autoComplete="email"
-                          maxLength={254}
-                          aria-invalid={Boolean(errors.email)}
-                          aria-describedby={errors.email ? 'bk-email-error' : undefined}
-                        />
-                      </Field>
-                      <Field id="bk-phone" label="Phone" error={errors.phone}>
-                        <input
-                          id="bk-phone"
-                          type="tel"
-                          inputMode="tel"
-                          className="input tnum"
-                          value={details.phone}
-                          onChange={update('phone')}
-                          autoComplete="tel"
-                          maxLength={40}
-                          aria-invalid={Boolean(errors.phone)}
-                          aria-describedby={errors.phone ? 'bk-phone-error' : undefined}
-                        />
-                      </Field>
-                      <Field
-                        id="bk-notes"
-                        label="Anything the office should know? (optional)"
-                        error={errors.notes}
-                        hint="Please include the street address for the visit, the kind of system and what it is doing. Please don’t include gate codes or payment details."
-                        className="sm:col-span-2"
-                      >
-                        <textarea
-                          id="bk-notes"
-                          rows={3}
-                          className="input resize-y"
-                          value={details.notes}
-                          onChange={update('notes')}
-                          maxLength={NOTES_MAX}
-                          aria-invalid={Boolean(errors.notes)}
-                          aria-describedby={`bk-notes-hint${errors.notes ? ' bk-notes-error' : ''}`}
-                        />
-                      </Field>
                     </div>
-                    <div className="mt-6 lg:hidden">
-                      <Summary service={service} day={day} slot={slot} price={price} compact />
-                    </div>
-                    <div className="mt-8 flex flex-col-reverse gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-                      <button type="button" onClick={() => go(2)} className="btn-quiet self-start">
-                        <ArrowLeft size={17} aria-hidden="true" /> Change time
-                      </button>
-                      <button type="submit" disabled={submitting || !slot} className="btn-primary h-[52px] px-8">
-                        {submitting ? (
-                          <>
-                            <Loader2 size={18} className="animate-spin" aria-hidden="true" /> Sending…
-                          </>
-                        ) : (
-                          'Request appointment'
-                        )}
-                      </button>
-                    </div>
-                  </form>
-                )}
+                  )}
 
-                {step === 'done' && receipt && (
-                  <div role="status">
-                    <div className="bk-ok">
-                      <CheckCircle2 size={26} aria-hidden="true" />
-                    </div>
-                    <h3 ref={headingRef} tabIndex={-1} className="bk-step-title mt-5 outline-none">
-                      Booking request received
-                    </h3>
-                    <p className="mt-2 max-w-xl text-[17px] text-ink-muted">
-                      Thank you, {receipt.name.split(' ')[0]}. Your visit is pending until {businessName || 'the office'}{' '}
-                      confirms it. We’ll confirm by email or phone.
-                    </p>
-                    <dl className="bk-receipt">
-                      <SummaryRow label="Visit" value={<ServiceName name={receipt.service.name} />} />
-                      <SummaryRow label="Date" value={formatDateKey(receipt.date)} />
-                      <SummaryRow label="Time" value={`${formatClock(receipt.start)} – ${formatClock(receipt.end)}`} mono />
-                      <SummaryRow label="Status" value="Pending confirmation" />
-                      <SummaryRow label="We’ll contact you at" value={receipt.email} wide />
-                    </dl>
-                    <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                      <button type="button" onClick={startOver} className="btn-secondary">
-                        Make another request
-                      </button>
-                      {businessPhone && (
-                        <a href={telHref(businessPhone)} className="btn-quiet">
-                          <Phone size={16} aria-hidden="true" /> Questions? Call {businessPhone}
-                        </a>
+                  {step === 3 && service && (
+                    <form onSubmit={submit} noValidate>
+                      <h3 ref={headingRef} tabIndex={-1} className="bk-step-title outline-none">
+                        Your details
+                      </h3>
+                      <p className="mt-1 text-[15px] text-ink-muted">We only use these to confirm your visit.</p>
+                      {!slot && busy.status === 'ready' && (
+                        <div role="alert" className="mt-5 rounded-[18px] border border-warn/30 bg-warn-soft p-4 text-warn">
+                          <p className="font-semibold">That time is no longer free. Please choose another time.</p>
+                          <button type="button" className="btn-secondary mt-3" onClick={() => go(2)}>
+                            Choose another time
+                          </button>
+                        </div>
                       )}
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
+                      <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                        <Field id="bk-full_name" label="Full name" error={errors.full_name} className="sm:col-span-2">
+                          <input
+                            id="bk-full_name"
+                            className="input"
+                            value={details.full_name}
+                            onChange={update('full_name')}
+                            autoComplete="name"
+                            maxLength={100}
+                            aria-invalid={Boolean(errors.full_name)}
+                            aria-describedby={errors.full_name ? 'bk-full_name-error' : undefined}
+                          />
+                        </Field>
+                        <Field id="bk-email" label="Email" error={errors.email}>
+                          <input
+                            id="bk-email"
+                            type="email"
+                            inputMode="email"
+                            className="input"
+                            value={details.email}
+                            onChange={update('email')}
+                            autoComplete="email"
+                            maxLength={254}
+                            aria-invalid={Boolean(errors.email)}
+                            aria-describedby={errors.email ? 'bk-email-error' : undefined}
+                          />
+                        </Field>
+                        <Field id="bk-phone" label="Phone" error={errors.phone}>
+                          <input
+                            id="bk-phone"
+                            type="tel"
+                            inputMode="tel"
+                            className="input tnum"
+                            value={details.phone}
+                            onChange={update('phone')}
+                            autoComplete="tel"
+                            maxLength={40}
+                            aria-invalid={Boolean(errors.phone)}
+                            aria-describedby={errors.phone ? 'bk-phone-error' : undefined}
+                          />
+                        </Field>
+                        <Field
+                          id="bk-notes"
+                          label="Anything the office should know? (optional)"
+                          error={errors.notes}
+                          hint="Please include the street address for the visit, the kind of system and what it is doing. Please don’t include gate codes or payment details."
+                          className="sm:col-span-2"
+                        >
+                          <textarea
+                            id="bk-notes"
+                            rows={3}
+                            className="input resize-y"
+                            value={details.notes}
+                            onChange={update('notes')}
+                            maxLength={NOTES_MAX}
+                            aria-invalid={Boolean(errors.notes)}
+                            aria-describedby={`bk-notes-hint${errors.notes ? ' bk-notes-error' : ''}`}
+                          />
+                        </Field>
+                      </div>
+                      <div className="mt-6 lg:hidden">
+                        <Summary service={service} day={day} slot={slot} price={price} compact />
+                      </div>
+                      <div className="mt-8 flex flex-col-reverse gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+                        <button type="button" onClick={() => go(2)} className="btn-quiet self-start">
+                          <ArrowLeft size={17} aria-hidden="true" /> Change time
+                        </button>
+                        <button type="submit" disabled={submitting || !slot} className="btn-primary h-[52px] px-8">
+                          {submitting ? (
+                            <>
+                              <Loader2 size={18} className="animate-spin" aria-hidden="true" /> Sending…
+                            </>
+                          ) : (
+                            'Request appointment'
+                          )}
+                        </button>
+                      </div>
+                    </form>
+                  )}
 
-            <aside className="hidden lg:col-span-4 lg:block" aria-label="Your visit">
-              <div className="sticky top-24">
-                {/* After a request is sent, the summary keeps showing what was requested. */}
-                {step === 'done' && receipt ? (
-                  <Summary
-                    service={receipt.service}
-                    day={receipt.date}
-                    slot={{ start: receipt.start, end: receipt.end, label: '' }}
-                    price={formatFee(receipt.service.price)}
-                    sent
-                  />
-                ) : (
-                  <Summary service={service} day={day} slot={slot} price={price} />
-                )}
-                {businessPhone && (
-                  <p className="mt-4 px-1 text-[15px] text-ink-muted">
-                    Prefer to arrange it by phone?{' '}
-                    <a href={telHref(businessPhone)} className="tnum link inline-flex min-h-[44px] items-center">
-                      Call {businessPhone}
-                    </a>
-                  </p>
-                )}
+                  {step === 'done' && receipt && (
+                    <div role="status">
+                      <div className="bk-ok">
+                        <CheckCircle2 size={26} aria-hidden="true" />
+                      </div>
+                      <h3 ref={headingRef} tabIndex={-1} className="bk-step-title mt-5 outline-none">
+                        Booking request received
+                      </h3>
+                      <p className="mt-2 max-w-xl text-[17px] text-ink-muted">
+                        Thank you, {receipt.name.split(' ')[0]}. Your visit is pending until {businessName || 'the office'}{' '}
+                        confirms it. We’ll confirm by email or phone.
+                      </p>
+                      <dl className="bk-receipt">
+                        <SummaryRow label="Visit" value={<ServiceName name={receipt.service.name} />} />
+                        <SummaryRow label="Date" value={formatDateKey(receipt.date)} />
+                        <SummaryRow label="Time" value={`${formatClock(receipt.start)} – ${formatClock(receipt.end)}`} mono />
+                        <SummaryRow label="Status" value="Pending confirmation" />
+                        <SummaryRow label="We’ll contact you at" value={receipt.email} wide />
+                      </dl>
+                      <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                        <button type="button" onClick={startOver} className="btn-secondary">
+                          Make another request
+                        </button>
+                        {businessPhone && (
+                          <a href={telHref(businessPhone)} className="btn-quiet">
+                            <Phone size={16} aria-hidden="true" /> Questions? Call {businessPhone}
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </div>
               </div>
-            </aside>
-          </div>
+
+              <aside className="hidden lg:col-span-4 lg:block" aria-label="Your visit">
+                <div className="sticky top-24">
+                  {/* After a request is sent, the summary keeps showing what was requested. */}
+                  {step === 'done' && receipt ? (
+                    <Summary
+                      service={receipt.service}
+                      day={receipt.date}
+                      slot={{ start: receipt.start, end: receipt.end, label: '' }}
+                      price={formatFee(receipt.service.price)}
+                      sent
+                    />
+                  ) : (
+                    <Summary service={service} day={day} slot={slot} price={price} />
+                  )}
+                  {businessPhone && (
+                    <p className="mt-4 px-1 text-[15px] text-ink-muted">
+                      Prefer to arrange it by phone?{' '}
+                      <a href={telHref(businessPhone)} className="tnum link inline-flex min-h-[44px] items-center">
+                        Call {businessPhone}
+                      </a>
+                    </p>
+                  )}
+                </div>
+              </aside>
+            </div>
           </div>
         )}
       </div>
